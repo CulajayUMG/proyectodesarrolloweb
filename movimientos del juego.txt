@@ -1,0 +1,18 @@
+Cómo probar el juego:
+Haz clic en los botones en este orden:
+
+Adelante ×3
+
+Girar Derecha
+
+Adelante ×5
+
+Girar Derecha
+
+Adelante ×5
+
+Girar Derecha
+
+Adelante ×3
+
+Luego haz clic en el botón "Ejecutar"

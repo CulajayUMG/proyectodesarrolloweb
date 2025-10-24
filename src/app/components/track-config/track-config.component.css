@@ -1,0 +1,292 @@
+/* Panel principal */
+.admin-panel {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.admin-panel h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.admin-notice {
+  color: #d32f2f;
+  font-style: italic;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Layout */
+.config-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.08);
+}
+
+/* Sección editor */
+.editor-section {
+  flex: 2;
+  min-width: 300px;
+}
+
+.tracks-section {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Controles */
+.board-controls {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+
+.board-controls select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Botones selección */
+.point-selection button {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.point-selection button.active {
+  background: #4a6fa5;
+  color: white;
+}
+
+/* Tablero */
+.track-editor {
+  margin-bottom: 20px;
+}
+
+.board {
+  display: grid;
+  border: 2px solid #333;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.row {
+  display: contents;
+}
+
+.cell {
+  aspect-ratio: 1/1;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.cell.path { background-color: #4cb944 !important;
+  border-color: #3a8c34;
+}
+
+.cell.start { background-color: #4cb944; }
+.cell.end { background-color: #ff5252; }
+
+.cell:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* Información de la pista */
+.track-info input {
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Acciones */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.action-buttons button,
+.btn-load {
+  flex: 1;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  text-align: center;
+}
+
+.btn-save { background-color: #4caf50; color: white; }
+.btn-delete { background-color: #f44336; color: white; }
+.btn-export { background-color: #ff9800; color: white; }
+.btn-load {
+  background-color: #2196f3;
+  color: white;
+  display: inline-block;
+}
+
+/* Probar pista */
+.navigation-buttons {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.test-btn {
+  padding: 12px 24px;
+  background-color: #9c27b0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.test-btn:hover {
+  background-color: #7b1fa2;
+}
+
+/* Lista de pistas */
+.saved-tracks-list {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.track-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.track-item:hover {
+  background-color: #f9f9f9;
+}
+
+.track-item.selected {
+  background-color: #e3f2fd;
+  font-weight: bold;
+}
+
+.empty-list {
+  padding: 20px;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .config-container {
+    flex-direction: column;
+  }
+
+  .action-buttons button,
+  .btn-load {
+    flex: 100%;
+  }
+}
+
+
+/* --- TABLA DE PISTAS GUARDADAS --- */
+.tracks-section {
+  flex: 1;
+  min-width: 300px;
+  padding: 15px;
+}
+
+.tracks-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.track-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px; /* Espaciado entre filas */
+  font-size: 14px;
+}
+
+.track-table th,
+.track-table td {
+  padding: 10px 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.track-table th {
+  background-color: #f3f3f3;
+  color: #333;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+}
+
+.track-table td {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+
+.track-name {
+  font-weight: 500;
+  text-align: left;
+  padding-left: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.action-buttons-table {
+  display: flex;
+  justify-content: center;
+  gap: 8px; /* 🔥 Espacio entre botones */
+  flex-wrap: wrap;
+}
+
+.action-buttons-table button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  background-color: #f5f5f5;
+  transition: background 0.2s;
+}
+
+.action-buttons-table button:hover {
+  background-color: #ddd;
+}
+
+.no-tracks-msg {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  margin-top: 15px;
+}
+

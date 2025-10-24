@@ -1,0 +1,113 @@
+<!-- game.component.html -->
+<div class="game-container">
+  <!-- Encabezado -->
+  <header class="game-header">
+    <h1>🚀 Codifica con Guali</h1>
+    <button class="admin-btn" (click)="goToAdmin()">⚙️ Panel de Administración</button>
+  </header>
+
+  <!-- Mensaje de estado -->
+  <div class="message-box" [class.success]="showSuccessMessage">
+    {{ message }}
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="game-area">
+    <!-- Zona del tablero -->
+    <section class="board-section">
+      <h2>🧩 Tablero de Juego 4x5</h2>
+
+      <!-- Mostrar mensaje si no hay pistas -->
+      @if (!currentTrack) {
+        <div class="no-tracks-message">
+          <p>No hay pistas 4x5 disponibles</p>
+          <button class="create-btn" (click)="goToAdmin()">➕ Crear Primera Pista</button>
+        </div>
+      }
+      @else {
+        <!-- Fijar siempre 5 columnas para 4x5 -->
+        <div class="board">
+          @for (row of currentTrack.board; track row; let y = $index) {
+            @for (cell of row; track cell; let x = $index) {
+              <div
+                class="cell"
+                [class.path]="cell === 1"
+                [class.start]="currentTrack.start.x === x && currentTrack.start.y === y"
+                [class.end]="currentTrack.end.x === x && currentTrack.end.y === y">
+
+                @if (robot.x === x && robot.y === y) {
+                  <div
+                    class="robot"
+                    [style.transform]="'rotate(' + (robot.direction * 90 - 90) + 'deg)'">
+                    <span class="robot-arrow">➤</span>
+                  </div>
+                }
+
+
+
+              </div>
+            }
+          }
+        </div>
+      }
+
+
+    </section>
+
+    <!-- Zona de controles -->
+    <section class="controls-section">
+      <h2>🎮 Controles</h2>
+
+      <!-- Botones de movimientos -->
+      <div class="movement-buttons">
+        <button (click)="addMovement('forward')" [disabled]="isExecuting || !currentTrack">⬆️ Adelante</button>
+        <button (click)="addMovement('left')" [disabled]="isExecuting || !currentTrack">⬅️ Izquierda</button>
+        <button (click)="addMovement('right')" [disabled]="isExecuting || !currentTrack">➡️ Derecha</button>
+      </div>
+
+      <!-- Secuencia de movimientos -->
+      <div class="movements-list">
+        <h3>📜 Secuencia Programada
+          @if (movements.length > 0) {
+            <button class="clear-btn" (click)="clearMovements()" [disabled]="isExecuting">🗑️ Limpiar</button>
+          }
+        </h3>
+        @for (movement of movements; track $index; let i = $index) {
+          <div class="movement-item" [class.executing]="i === currentMovementIndex">
+            <span class="movement-number">{{ i + 1 }}.</span>
+            <span class="movement-text">
+              @switch (movement) {
+                @case ('forward') { ⬆️ Adelante }
+                @case ('left') { ⬅️ Girar Izquierda }
+                @case ('right') { ➡️ Girar Derecha }
+              }
+            </span>
+            <button class="remove-btn" (click)="removeMovement(i)" [disabled]="isExecuting">✕</button>
+          </div>
+        }
+        @if (movements.length === 0) {
+          <p class="empty-movements">⚠️ No hay movimientos programados</p>
+        }
+      </div>
+
+      <!-- Acciones -->
+      <div class="action-buttons">
+        <button class="execute-btn" (click)="isExecuting ? stopExecution() : executeMovements()"
+                [disabled]="!currentTrack || movements.length === 0">
+          {{ isExecuting ? '⏸️ Pausar' : '▶️ Ejecutar' }}
+        </button>
+        <button class="reset-btn" (click)="resetGame()" [disabled]="!currentTrack">🔄 Reiniciar</button>
+        <button class="new-track-btn" (click)="loadNewTrack()" [disabled]="userTracks.length <= 1">🎲 Nueva Pista</button>
+      </div>
+
+      <!-- Info pista -->
+      <div class="track-info">
+        <h3>🏁 Pista Actual: <span>{{ currentTrack?.name || 'Ninguna' }}</span></h3>
+        <p>Total de pistas 4x5 disponibles: <strong>{{ totalTracks4x5 }}</strong></p>
+        @if (isExecuting) {
+          <p class="execution-status">Ejecutando movimiento: {{ currentMovementIndex + 1 }} de {{ movements.length }}</p>
+        }
+      </div>
+    </section>
+  </div>
+</div>

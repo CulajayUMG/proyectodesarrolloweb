@@ -1,0 +1,488 @@
+/* game.component.css */
+/* Contenedor general */
+.game-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Encabezado */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #eee;
+}
+
+.game-header h1 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.admin-btn {
+  padding: 10px 15px;
+  background: #34495e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.admin-btn:hover {
+  background: #2c3e50;
+}
+
+/* Layout principal */
+.game-area {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* Tablero */
+.board-section {
+  flex: 2;
+  min-width: 300px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  border: 3px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 15px;
+  width: 500px;
+  height: 400px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid #ccc;
+  background: #fafafa;
+  transition: background 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.cell.path {
+  background: #e0e0e0;
+}
+
+.cell.start {
+  background: #4caf50;
+}
+
+.cell.end {
+  background: #e74c3c;
+}
+
+/* .robot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.5s ease;
+}
+
+.robot-arrow {
+  font-size: 28px;
+  display: block;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+} */
+
+
+
+
+
+
+
+
+
+
+
+.robot-direction {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: #3498db;
+}
+
+.direction-arrow {
+  transition: transform 0.3s ease;
+}
+
+/* Rotaciones específicas para cada dirección */
+.robot[style*="rotate(0deg)"] .robot-arrow {
+  transform: rotate(0deg); /* Arriba */
+}
+
+.robot[style*="rotate(90deg)"] .robot-arrow {
+  transform: rotate(90deg); /* Derecha */
+}
+
+.robot[style*="rotate(180deg)"] .robot-arrow {
+  transform: rotate(180deg); /* Abajo */
+}
+
+.robot[style*="rotate(270deg)"] .robot-arrow {
+  transform: rotate(270deg); /* Izquierda */
+}
+
+
+
+
+
+
+
+
+
+
+/* Mensaje cuando no hay pistas */
+.no-tracks-message {
+  text-align: center;
+  padding: 30px;
+  border: 2px dashed #bbb;
+  border-radius: 10px;
+  color: #555;
+  background: #f9f9f9;
+}
+
+.create-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.create-btn:hover {
+  background: #1e8449;
+}
+
+/* Controles */
+.controls-section {
+  flex: 1;
+  min-width: 280px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.movement-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.movement-buttons button {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #2980b9;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: bold;
+}
+
+.movement-buttons button:hover:not(:disabled) {
+  background: #21618c;
+  transform: translateY(-2px);
+}
+
+.movement-buttons button:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.movements-list {
+  margin-bottom: 20px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.movements-list h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.clear-btn {
+  padding: 4px 8px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.clear-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.movement-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  background: #ecf0f1;
+  border-radius: 6px;
+  margin: 6px 0;
+  transition: background 0.3s;
+}
+
+.movement-item.executing {
+  background: #3498db;
+  color: white;
+}
+
+.movement-number {
+  font-weight: bold;
+  margin-right: 8px;
+  min-width: 20px;
+}
+
+.movement-text {
+  flex: 1;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #7f8c8d;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.remove-btn:hover:not(:disabled) {
+  background: #e74c3c;
+  color: white;
+}
+
+.remove-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.empty-movements {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  margin: 0;
+  padding: 10px;
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.action-buttons button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.action-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-buttons button:not(:disabled):hover {
+  transform: scale(1.03);
+}
+
+.execute-btn {
+  background: #27ae60;
+  color: #fff;
+}
+
+.execute-btn:hover:not(:disabled) {
+  background: #1e8449;
+}
+
+.stop-btn {
+  background: #e74c3c;
+  color: #fff;
+}
+
+.stop-btn:hover:not(:disabled) {
+  background: #c0392b;
+}
+
+.reset-btn {
+  background: #e67e22;
+  color: #fff;
+}
+
+.reset-btn:hover:not(:disabled) {
+  background: #ca6f1e;
+}
+
+.new-track-btn {
+  background: #8e44ad;
+  color: #fff;
+}
+
+.new-track-btn:hover:not(:disabled) {
+  background: #6c3483;
+}
+
+/* Información de la pista */
+.track-info {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  color: #2c3e50;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.track-info h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.track-info span {
+  color: #2980b9;
+  font-weight: bold;
+}
+
+/* Mensajes de estado */
+.message-box {
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 8px;
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  font-weight: 500;
+}
+
+.message-box.error {
+  background: #ffebee;
+  border-left-color: #f44336;
+  color: #c62828;
+}
+
+.message-box.success {
+  background: #e8f5e9;
+  border-left-color: #4caf50;
+  color: #2e7d32;
+}
+
+.execution-status {
+  font-style: italic;
+  color: #7f8c8d;
+  margin: 5px 0 0 0;
+}
+
+/* Botón de recuperación */
+.recovery-btn {
+  padding: 10px 15px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-left: 10px;
+}
+
+.recovery-btn:hover {
+  background: #c0392b;
+}
+
+/* Estado de bloqueo */
+.game-container.blocked {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Animación de carga */
+.executing-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Scrollbar personalizado para la lista de movimientos */
+.movements-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.movements-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.movements-list::-webkit-scrollbar-thumb {
+  background: #bdc3c7;
+  border-radius: 4px;
+}
+
+.movements-list::-webkit-scrollbar-thumb:hover {
+  background: #95a5a6;
+}

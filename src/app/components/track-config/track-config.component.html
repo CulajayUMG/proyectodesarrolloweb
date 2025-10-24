@@ -1,0 +1,114 @@
+<div class="admin-panel">
+  <h2>⚙️ Panel de Configuración de Pista</h2>
+  <p class="admin-notice">
+    Esta funcionalidad solo está disponible para el Administrador del sistema.
+  </p>
+
+  <div class="config-container">
+
+    <button class="logout-btn" (click)="logout()">🚪 Cerrar sesión</button>
+
+
+    <!-- 🎮 Sección Editor -->
+    <div class="editor-section card">
+      <h3>🎮 Configurar Pista</h3>
+      <p>Haz clic en los cuadros que conformarán la pista</p>
+
+      <!-- Controles de tablero -->
+      <div class="board-controls">
+        <label>
+          Tamaño del tablero:
+          <select disabled style="opacity: 0.7; cursor: not-allowed;">
+            <option value="4x5" selected>4x5 (Único disponible)</option>
+          </select>
+        </label>
+
+        <div class="point-selection">
+          <button (click)="selectingStart = true" [class.active]="selectingStart">Establecer Inicio</button>
+          <button (click)="selectingEnd = true" [class.active]="selectingEnd">Establecer Fin</button>
+        </div>
+      </div>
+
+      <!-- Tablero visual -->
+      <div class="track-editor">
+        <div class="board" [style.gridTemplateColumns]="'repeat(5, 1fr)'">
+          @for (row of currentTrack.board; track row; let y = $index) {
+            <div class="row">
+              @for (cell of row; track cell; let x = $index) {
+                <div
+                  class="cell"
+                  [class.path]="cell === 1"
+                  [class.start]="currentTrack.start.x === x && currentTrack.start.y === y"
+                  [class.end]="currentTrack.end.x === x && currentTrack.end.y === y"
+                  (click)="onCellAction(x, y)">
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Información de la pista -->
+      <div class="track-info">
+        <label>Nombre de la pista:
+          <input type="text" [(ngModel)]="currentTrack.name" placeholder="Ej. Carrera Rápida">
+        </label>
+      </div>
+
+      <!-- Botones principales -->
+      <div class="action-buttons">
+        <button class="btn-save" (click)="saveTrack()">💾 Guardar</button>
+        <button class="btn-delete" (click)="deleteTrack()">🗑️ Borrar</button>
+        <button class="btn-export" (click)="exportToFile()">📤 Exportar</button>
+
+        <label class="btn-load">
+          📥 Cargar Archivo
+          <input type="file" (change)="importFromFile($event)" accept=".json" style="display: none;">
+        </label>
+      </div>
+
+      <!-- Navegación -->
+      <div class="navigation-buttons">
+        <button class="test-btn" (click)="goToGame()">▶️ Probar Pistas</button>
+      </div>
+    </div>
+
+  <!-- 📂 Sección: Pistas Guardadas -->
+<div class="tracks-section card">
+  <h3>📂 Pistas Guardadas</h3>
+  <div class="tracks-header">
+    <button class="btn-save" (click)="initializeNewTrack()">➕ Nueva pista</button>
+  </div>
+
+  <div *ngIf="userTracks.length > 0; else noTracks">
+    <table class="track-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Creado por</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let track of userTracks">
+          <td class="track-name">{{ track.name }}</td>
+          <td>{{ track.createdBy }}</td>
+          <td>{{ track.createdAt | date:'short' }}</td>
+          <td class="action-buttons-table">
+            <button (click)="loadTrack(track)">✏️ Cargar</button>
+            <button (click)="trackService.delete(track.id); loadUserTracks()">🗑️ Eliminar</button>
+            <button (click)="fileService.exportToFile(track)">⬇️ Exportar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noTracks>
+    <p class="no-tracks-msg">No hay pistas guardadas todavía.</p>
+  </ng-template>
+</div>
+
+  </div>
+</div>
